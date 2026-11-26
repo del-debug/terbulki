@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Terbulki' — Terang Bulan Lumer Sudiang, Makassar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0807',
+                        espresso: '#1A120E',
+                        cocoa: '#261913',
+                        roast: '#3B261D',
+                        caramel: '#C88A55',
+                        ivory: '#F5EFE6',
+                        latte: '#A6988C'
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'system-ui', 'sans-serif'],
+                        mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        html, body {
+            background-color: #0A0807;
+            color: #F5EFE6;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+            letter-spacing: -0.015em;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        h1, h2, h3, .sf-display {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+            letter-spacing: -0.026em;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Ambient warm cocoa glow behind borderless hero illustration */
+        .hero-ambient-light {
+            background: radial-gradient(circle at 50% 52%, rgba(200, 138, 85, 0.24) 0%, rgba(38, 25, 19, 0.36) 44%, rgba(10, 8, 7, 0) 74%);
+        }
+
+        /* Auralys-Style Floating Bottom Liquid Glass Dock */
+        .auralys-dock-wrap {
+            bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        .auralys-dock {
+            background: linear-gradient(180deg, rgba(34, 23, 18, 0.46) 0%, rgba(12, 9, 8, 0.66) 100%);
+            backdrop-filter: blur(34px) saturate(210%);
+            -webkit-backdrop-filter: blur(34px) saturate(210%);
+            border: 1px solid rgba(245, 239, 230, 0.14);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.26),
+                inset 0 -1px 0 rgba(200, 138, 85, 0.08),
+                0 24px 48px -12px rgba(0, 0, 0, 0.94);
+        }
+
+        /* Top Specular Rim Reflection */
+        .auralys-dock::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 14%;
+            right: 14%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.52) 50%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* Spring-driven Liquid Glass Pill */
+        .auralys-capsule {
+            background: linear-gradient(180deg, rgba(245, 239, 230, 0.16) 0%, rgba(200, 138, 85, 0.09) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 239, 230, 0.24);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.36),
+                inset 0 -6px 14px rgba(200, 138, 85, 0.16),
+                0 6px 18px rgba(0, 0, 0, 0.45);
+            transform-origin: center center;
+            will-change: transform, width;
+        }
+
+        /* Soft Caramel Ambient Glow at Bottom of Active Liquid Pill */
+        .auralys-capsule::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 22%;
+            right: 22%;
+            height: 2.5px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(200, 138, 85, 1) 0%, rgba(200, 138, 85, 0) 100%);
+            box-shadow:
+                0 0 10px rgba(200, 138, 85, 0.92),
+                0 0 20px rgba(200, 138, 85, 0.58);
+        }
+
+        .auralys-capsule.is-scrubbing {
+            background: linear-gradient(180deg, rgba(245, 239, 230, 0.22) 0%, rgba(200, 138, 85, 0.16) 100%);
+            border-color: rgba(245, 239, 230, 0.36);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0807;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #261913;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-ivory antialiased selection:bg-caramel selection:text-obsidian">
+
+    <!-- 1. HEADER ATAS MINIMALIS (WORDMARK ONLY, TANPA KOTAK/PILL) -->
+    <header class="sticky top-0 z-30 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+            <a href="#beranda" class="sf-display font-bold text-lg sm:text-xl text-ivory focus:outline-none">
+                Terbulki'
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION LEGA & TERBUKA (UNBOXED) -->
+        <section id="beranda" class="pt-10 pb-24 sm:pt-16 sm:pb-28">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-center">
+                    <!-- Teks Utama -->
+                    <div class="md:col-span-7 space-y-5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-caramel">
+                            Terang Bulan Malam • Makassar
+                        </p>
+
+                        <h1 class="sf-display font-bold text-[2.25rem] sm:text-[3rem] leading-[1.06] text-ivory">
+                            Terang Bulan Lumer, Baru Angkat.
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-latte max-w-md leading-relaxed">
+                            Adonan lembut bersarang, mentega wangi, dan isian lumer sampai ke pinggir.
+                        </p>
+
+                        <div class="pt-3">
+                            <a href="#menu" id="hero-cta-menu" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-caramel hover:bg-[#d4955e] text-obsidian sf-display font-bold text-sm transition-transform active:scale-95">
+                                Lihat Menu
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi Vektor SVG Terang Bulan Lumer Terbuka (Borderless) -->
+                    <div class="md:col-span-5 flex items-center justify-center">
+                        <div class="relative w-full max-w-[295px] sm:max-w-[335px] aspect-square flex items-center justify-center">
+                            <div class="hero-ambient-light absolute inset-0 pointer-events-none"></div>
+
+                            <svg viewBox="0 0 380 360" class="relative z-10 w-full h-full overflow-visible" role="img" aria-label="Ilustrasi Terang Bulan Lumer Terbulki'">
+                                <defs>
+                                    <linearGradient id="crustFront" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#6B3719"/>
+                                        <stop offset="100%" stop-color="#291206"/>
+                                    </linearGradient>
+                                    <linearGradient id="crustRear" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#4F2610"/>
+                                        <stop offset="100%" stop-color="#1E0C03"/>
+                                    </linearGradient>
+                                    <linearGradient id="honeycombFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#E4AA6B"/>
+                                        <stop offset="55%" stop-color="#C88A55"/>
+                                        <stop offset="100%" stop-color="#8A5124"/>
+                                    </linearGradient>
+                                    <linearGradient id="chocoGlaze" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3E1E0E"/>
+                                        <stop offset="52%" stop-color="#241006"/>
+                                        <stop offset="100%" stop-color="#150802"/>
+                                    </linearGradient>
+                                    <linearGradient id="glazeSheen" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#F5EFE6" stop-opacity="0"/>
+                                        <stop offset="50%" stop-color="#F5EFE6" stop-opacity="0.34"/>
+                                        <stop offset="100%" stop-color="#F5EFE6" stop-opacity="0"/>
+                                    </linearGradient>
+                                    <filter id="sliceShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.85"/>
+                                    </filter>
+                                </defs>
+
+                                <!-- Bayangan Bawah -->
+                                <ellipse cx="192" cy="296" rx="140" ry="19" fill="#040302" opacity="0.92"/>
+
+                                <!-- Potongan Belakang -->
+                                <g transform="translate(216, 146) rotate(-7)" filter="url(#sliceShadow)">
+                                    <path d="M -112 8 L 0 112 L 112 8 Z" fill="url(#crustRear)"/>
+                                    <path d="M -104 0 L 0 102 L 104 0 Z" fill="url(#honeycombFill)"/>
+                                    <g fill="#4E250F" opacity="0.42">
+                                        <ellipse cx="-58" cy="22" rx="1.8" ry="3.8"/>
+                                        <ellipse cx="-38" cy="36" rx="2.0" ry="4.2"/>
+                                        <ellipse cx="-16" cy="20" rx="1.7" ry="3.4"/>
+                                        <ellipse cx="10" cy="34" rx="2.1" ry="4.0"/>
+                                        <ellipse cx="34" cy="24" rx="1.8" ry="3.6"/>
+                                        <ellipse cx="56" cy="30" rx="1.9" ry="3.8"/>
+                                    </g>
+                                    <rect x="-102" y="-10" width="204" height="17" rx="8.5" fill="url(#chocoGlaze)"/>
+                                    <path d="M -52 5 v14 a4 4 0 0 0 8 0 v-14 z M 18 5 v18 a4.5 4.5 0 0 0 9 0 v-18 z" fill="#231006"/>
+                                </g>
+
+                                <!-- Potongan Utama Depan -->
+                                <g transform="translate(174, 190) rotate(2.5)" filter="url(#sliceShadow)">
+                                    <path d="M -124 9 L 0 122 L 124 9 Z" fill="url(#crustFront)"/>
+                                    <path d="M -115 0 L 0 111 L 115 0 Z" fill="url(#honeycombFill)"/>
+
+                                    <!-- Tekstur Pori Sarang Madu -->
+                                    <g fill="#4A220D" opacity="0.46">
+                                        <ellipse cx="-80" cy="16" rx="1.8" ry="4.0"/>
+                                        <ellipse cx="-66" cy="32" rx="2.2" ry="4.6"/>
+                                        <ellipse cx="-52" cy="18" rx="1.7" ry="3.6"/>
+                                        <ellipse cx="-40" cy="44" rx="2.3" ry="4.8"/>
+                                        <ellipse cx="-26" cy="22" rx="1.9" ry="3.9"/>
+                                        <ellipse cx="-14" cy="54" rx="2.1" ry="4.5"/>
+                                        <ellipse cx="-2" cy="26" rx="2.0" ry="4.2"/>
+                                        <ellipse cx="12" cy="46" rx="2.3" ry="4.8"/>
+                                        <ellipse cx="26" cy="20" rx="1.8" ry="3.6"/>
+                                        <ellipse cx="40" cy="40" rx="2.2" ry="4.4"/>
+                                        <ellipse cx="54" cy="22" rx="1.9" ry="3.8"/>
+                                        <ellipse cx="68" cy="32" rx="2.1" ry="4.2"/>
+                                        <ellipse cx="82" cy="16" rx="1.7" ry="3.4"/>
+                                        <ellipse cx="-28" cy="68" rx="2.0" ry="4.1"/>
+                                        <ellipse cx="-6" cy="78" rx="2.2" ry="4.5"/>
+                                        <ellipse cx="16" cy="72" rx="2.0" ry="4.1"/>
+                                        <ellipse cx="36" cy="60" rx="1.9" ry="3.7"/>
+                                        <ellipse cx="0" cy="92" rx="1.8" ry="3.6"/>
+                                    </g>
+
+                                    <!-- Lelehan Cokelat Tebal -->
+                                    <rect x="-113" y="-11" width="226" height="20" rx="9" fill="url(#chocoGlaze)"/>
+                                    <rect x="-95" y="-9" width="190" height="4" rx="2" fill="url(#glazeSheen)"/>
+
+                                    <!-- Tetesan Cokelat Lumer -->
+                                    <path d="M -78 6 v15 a4.5 4.5 0 0 0 9 0 v-15 z M -34 6 v22 a5 5 0 0 0 10 0 v-22 z M 14 6 v18 a4.5 4.5 0 0 0 9 0 v-18 z M 64 6 v14 a4 4 0 0 0 8 0 v-14 z" fill="#231006"/>
+
+                                    <!-- Parutan Keju Ivory Melimpah -->
+                                    <g stroke="#F5EFE6" stroke-width="2.8" stroke-linecap="round">
+                                        <line x1="-96" y1="-6" x2="-76" y2="-10"/>
+                                        <line x1="-84" y1="-2" x2="-64" y2="-6"/>
+                                        <line x1="-68" y1="-8" x2="-48" y2="-3"/>
+                                        <line x1="-52" y1="-2" x2="-30" y2="-7"/>
+                                        <line x1="-36" y1="-9" x2="-14" y2="-4"/>
+                                        <line x1="-18" y1="-3" x2="4" y2="-8"/>
+                                        <line x1="0" y1="-9" x2="22" y2="-4"/>
+                                        <line x1="18" y1="-3" x2="40" y2="-8"/>
+                                        <line x1="36" y1="-8" x2="58" y2="-3"/>
+                                        <line x1="54" y1="-3" x2="76" y2="-7"/>
+                                        <line x1="72" y1="-7" x2="92" y2="-3"/>
+                                        <line x1="-26" y1="0" x2="-4" y2="-1"/>
+                                        <line x1="28" y1="0" x2="50" y2="-1"/>
+                                    </g>
+
+                                    <!-- Butiran Kacang Karamel -->
+                                    <g fill="#D4955A">
+                                        <circle cx="-66" cy="-2" r="2.4"/>
+                                        <circle cx="-40" cy="-1" r="2.2"/>
+                                        <circle cx="-12" cy="-2" r="2.5"/>
+                                        <circle cx="16" cy="-1" r="2.2"/>
+                                        <circle cx="44" cy="-2" r="2.4"/>
+                                        <circle cx="72" cy="-1" r="2.1"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KATALOG MENU RINGKAS (#menu) -->
+        <section id="menu" class="py-20 sm:py-28">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <!-- Header Bagian & Toggle Ukuran -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-caramel">Menu Loyang</p>
+                        <h2 class="sf-display font-bold text-2xl sm:text-3xl text-ivory mt-1">Pilihan Terang Bulan</h2>
+                    </div>
+
+                    <!-- Toggle Ukuran Reguler vs Jumbo -->
+                    <div class="inline-flex self-start sm:self-auto items-center p-1 rounded-full bg-espresso" role="group" aria-label="Pilih Ukuran Loyang">
+                        <button type="button" data-size="reguler" class="size-toggle-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-caramel text-obsidian transition-colors whitespace-nowrap">
+                            Reguler
+                        </button>
+                        <button type="button" data-size="jumbo" class="size-toggle-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-latte hover:text-ivory transition-colors whitespace-nowrap">
+                            Jumbo (+Rp 8.000)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div id="menu-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-5" role="tablist" aria-label="Filter Kategori Menu">
+                    <button type="button" data-filter="all" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-cocoa text-ivory transition-colors">
+                        Semua
+                    </button>
+                    <button type="button" data-filter="klasik" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-espresso text-latte hover:text-ivory transition-colors">
+                        Klasik
+                    </button>
+                    <button type="button" data-filter="lumer" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-espresso text-latte hover:text-ivory transition-colors">
+                        Lumer
+                    </button>
+                    <button type="button" data-filter="tipker" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-espresso text-latte hover:text-ivory transition-colors">
+                        Tipis Kering
+                    </button>
+                </div>
+
+                <!-- Daftar Menu Ringkas (Baris Tanpa Kotak Berlapis) -->
+                <div id="menu-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Dirender lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. RACIK SENDIRI (#racik) — UNBOXED & KARTU VERTIKAL RAPI DI LAYAR HP -->
+        <section id="racik" class="py-20 sm:py-28">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
+                <!-- Header Bagian & Toggle Ukuran Racikan -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-caramel">Custom Loyang</p>
+                        <h2 class="sf-display font-bold text-2xl sm:text-3xl text-ivory mt-1">Racik Sendiri</h2>
+                    </div>
+
+                    <div class="inline-flex self-start sm:self-auto items-center p-1 rounded-full bg-espresso" role="group" aria-label="Pilih Ukuran Racikan">
+                        <button type="button" data-custom-size="reguler" class="custom-size-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-caramel text-obsidian transition-colors whitespace-nowrap">
+                            Reguler
+                        </button>
+                        <button type="button" data-custom-size="jumbo" class="custom-size-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-latte hover:text-ivory transition-colors whitespace-nowrap">
+                            Jumbo (+Rp 8.000)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Langkah 1: Jenis Adonan -->
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="sf-display font-semibold text-base text-ivory">1. Jenis Adonan</h3>
+                        <span class="text-xs text-latte">Pilih 1</span>
+                    </div>
+                    <div id="builder-dough-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <!-- Dirender lewat JS -->
+                    </div>
+                </div>
+
+                <!-- Langkah 2: Topping Lumer -->
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="sf-display font-semibold text-base text-ivory">2. Topping Lumer</h3>
+                        <span id="topping-counter-label" class="text-xs text-latte tabular-nums">Pilih hingga 3 (1/3)</span>
+                    </div>
+                    <div id="builder-topping-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <!-- Dirender lewat JS -->
+                    </div>
+                </div>
+
+                <!-- Bar Ringkasan Harga Total Otomatis & Tombol Tambah Racikan ke Keranjang -->
+                <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div class="min-w-0 space-y-1">
+                        <p class="text-xs sm:text-sm text-latte leading-relaxed">
+                            <span id="summary-dough-text" class="text-ivory font-semibold">Original</span>
+                            <span id="summary-size-badge" class="text-caramel font-medium ml-1">(Reguler)</span>
+                            <span class="mx-1.5 text-latte/40">•</span>
+                            <span id="summary-topping-text">Coklat Lumer</span>
+                        </p>
+                        <p id="builder-total-price" class="tabular-nums sf-display font-bold text-2xl sm:text-3xl text-caramel">
+                            Rp 20.000
+                        </p>
+                    </div>
+
+                    <button type="button" id="add-custom-btn" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-caramel hover:bg-[#d4955e] text-obsidian sf-display font-bold text-sm transition-transform active:scale-95 shrink-0">
+                        + Tambah Racikan ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LOKASI & JAM BUKA FOOTER -->
+        <section id="lokasi" class="pt-16 pb-12">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-12">
+                    <div class="space-y-1.5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-caramel">Outlet Sudiang</p>
+                        <h2 class="sf-display font-bold text-xl sm:text-2xl text-ivory">Jl. Perintis Kemerdekaan KM 18, Sudiang, Makassar</h2>
+                        <p class="tabular-nums text-xs sm:text-sm text-latte">Buka setiap hari • 17.00 – 23.30 WITA</p>
+                    </div>
+
+                    <div class="shrink-0">
+                        <a href="https://maps.google.com/?q=Jl.+Perintis+Kemerdekaan+KM+18,+Sudiang,+Makassar"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-espresso hover:bg-cocoa text-ivory text-xs sm:text-sm font-semibold transition-colors">
+                            <svg class="w-4 h-4 text-caramel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                                <circle cx="12" cy="11" r="2.2"/>
+                            </svg>
+                            <span>Buka Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <footer class="pt-6 border-t border-espresso flex items-center justify-between text-xs text-latte/70">
+                    <span class="sf-display font-semibold text-ivory">Terbulki'</span>
+                    <span>Sudiang, Makassar</span>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. FLOATING BOTTOM LIQUID GLASS DOCK ALA AURALYS (SPRING PHYSICS ENGINE) -->
+    <nav id="auralys-dock" aria-label="Navigasi Utama" class="auralys-dock-wrap fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[368px] rounded-full auralys-dock p-1.5 select-none touch-none overflow-hidden">
+        <div id="dock-track" class="relative z-10 grid grid-cols-4 items-center">
+            <!-- Kapsul Indikator Aktif (Liquid Glass Pill digerakkan oleh Spring Solver) -->
+            <span id="dock-capsule" class="auralys-capsule absolute top-0 bottom-0 left-0 rounded-full pointer-events-none opacity-0"></span>
+
+            <!-- Item 1: Beranda -->
+            <a href="#beranda" data-nav="beranda" data-index="0" draggable="false" class="dock-item relative z-10 flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory/70 transition-colors duration-200 cursor-grab active:cursor-grabbing">
+                <svg class="w-[18px] h-[18px] mb-1 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
+                </svg>
+                <span class="text-[10px] leading-none font-medium tracking-tight pointer-events-none">Beranda</span>
+            </a>
+
+            <!-- Item 2: Menu -->
+            <a href="#menu" data-nav="menu" data-index="1" draggable="false" class="dock-item relative z-10 flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory/70 transition-colors duration-200 cursor-grab active:cursor-grabbing">
+                <svg class="w-[18px] h-[18px] mb-1 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/>
+                    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/>
+                    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/>
+                    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>
+                </svg>
+                <span class="text-[10px] leading-none font-medium tracking-tight pointer-events-none">Menu</span>
+            </a>
+
+            <!-- Item 3: Racik -->
+            <a href="#racik" data-nav="racik" data-index="2" draggable="false" class="dock-item relative z-10 flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory/70 transition-colors duration-200 cursor-grab active:cursor-grabbing">
+                <svg class="w-[18px] h-[18px] mb-1 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h10M18 7h2M14 7a2 2 0 104 0 2 2 0 00-4 0zM4 17h4M12 17h8M8 17a2 2 0 104 0 2 2 0 00-4 0z"/>
+                </svg>
+                <span class="text-[10px] leading-none font-medium tracking-tight pointer-events-none">Racik</span>
+            </a>
+
+            <!-- Item 4: Keranjang -->
+            <button type="button" data-nav="keranjang" data-index="3" data-action="cart" class="dock-item relative z-10 flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory/70 transition-colors duration-200 cursor-grab active:cursor-grabbing">
+                <div class="relative pointer-events-none">
+                    <svg class="w-[18px] h-[18px] mb-1" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span id="dock-cart-badge" class="tabular-nums hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-caramel text-obsidian font-bold text-[9px] items-center justify-center">
+                        0
+                    </span>
+                </div>
+                <span class="text-[10px] leading-none font-medium tracking-tight pointer-events-none">Keranjang</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 7. SLIDE-OVER CART DRAWER & DIGITAL QUEUE RECEIPT (#TBK-XXXX) -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+
+    <aside id="cart-drawer" aria-label="Keranjang Pesanan" class="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 z-50 w-full sm:w-[420px] max-h-[90vh] sm:max-h-screen bg-espresso rounded-t-3xl sm:rounded-none sm:rounded-l-3xl shadow-2xl flex flex-col translate-y-full sm:translate-y-0 sm:translate-x-full opacity-0 pointer-events-none transition-all duration-300">
+        <!-- Header Laci -->
+        <div class="px-6 pt-5 pb-4 flex items-center justify-between shrink-0">
+            <div>
+                <h2 class="sf-display font-bold text-lg text-ivory">Keranjang Pesanan</h2>
+                <p class="text-xs text-latte">Terbulki' Sudiang, Makassar</p>
+            </div>
+            <button type="button" id="close-cart-btn" aria-label="Tutup Keranjang" class="w-8 h-8 rounded-full bg-cocoa hover:bg-roast text-ivory flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Konten Laci -->
+        <div class="flex-1 overflow-y-auto px-6 py-2 space-y-5">
+            <!-- Tampilan A: Daftar Pesanan & Form -->
+            <div id="cart-items-view" class="space-y-5">
+                <div id="cart-items-container" class="space-y-2.5">
+                    <!-- Dirender lewat JS -->
+                </div>
+
+                <!-- Form Nama Pemesan, Metode & Catatan -->
+                <div id="cart-options-wrapper" class="pt-3 space-y-4 hidden">
+                    <div>
+                        <label for="customer-name-input" class="block text-xs font-medium text-latte mb-1.5">
+                            Nama Pemesan <span class="text-caramel">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="customer-name-input"
+                            placeholder="Masukkan nama pemesan"
+                            required
+                            class="w-full px-4 py-2.5 rounded-2xl bg-obsidian text-sm text-ivory placeholder:text-latte/45 focus:outline-none focus:ring-1 focus:ring-caramel"
+                        />
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-medium text-latte mb-2">Metode Pengambilan</p>
+                        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Metode Pengambilan">
+                            <button type="button" data-fulfillment="pickup" class="fulfillment-btn py-2.5 px-3 rounded-2xl text-xs font-semibold bg-cocoa text-caramel transition-colors">
+                                Ambil di Outlet
+                            </button>
+                            <button type="button" data-fulfillment="delivery" class="fulfillment-btn py-2.5 px-3 rounded-2xl text-xs font-medium bg-obsidian text-latte hover:text-ivory transition-colors">
+                                Antar Kurir
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-note-input" class="block text-xs font-medium text-latte mb-1.5">
+                            Catatan (opsional)
+                        </label>
+                        <input
+                            type="text"
+                            id="order-note-input"
+                            placeholder="Misal: potong 8, extra susu"
+                            class="w-full px-4 py-2.5 rounded-2xl bg-obsidian text-sm text-ivory placeholder:text-latte/45 focus:outline-none focus:ring-1 focus:ring-caramel"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tampilan B: Struk Antrean Digital (#TBK-XXXX) -->
+            <div id="receipt-view" class="hidden space-y-4 pb-4">
+                <div class="p-5 rounded-3xl bg-obsidian space-y-4">
+                    <div class="flex items-start justify-between pb-3.5 border-b border-dashed border-cocoa">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-latte">Kode Antrean</p>
+                            <p id="receipt-queue-code" class="font-mono font-bold text-2xl text-caramel mt-0.5">#TBK-0000</p>
+                            <p id="receipt-customer-name" class="text-xs font-semibold text-ivory mt-1">Pemesan: —</p>
+                        </div>
+                        <span id="receipt-fulfillment-badge" class="px-3 py-1 rounded-full bg-cocoa text-[11px] font-medium text-ivory">
+                            Ambil di Outlet
+                        </span>
+                    </div>
+
+                    <div id="receipt-items-list" class="space-y-2.5 text-xs text-ivory/90">
+                        <!-- Dirender lewat JS -->
+                    </div>
+
+                    <div id="receipt-note-display" class="hidden text-xs text-latte bg-espresso px-3.5 py-2.5 rounded-xl"></div>
+
+                    <div class="pt-3.5 border-t border-dashed border-cocoa flex items-center justify-between">
+                        <span class="text-xs text-latte">Total Bayar</span>
+                        <span id="receipt-total-price" class="tabular-nums sf-display font-bold text-lg text-ivory">Rp 0</span>
+                    </div>
+
+                    <p id="receipt-timestamp" class="text-[11px] text-latte/70 text-center pt-1"></p>
+                </div>
+
+                <!-- Tombol Salin Pesanan & Kirim ke WhatsApp -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="copy-receipt-btn" class="px-4 py-3.5 rounded-full bg-cocoa hover:bg-roast text-ivory text-xs font-semibold transition-colors">
+                        Salin Pesanan
+                    </button>
+                    <a id="whatsapp-order-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-3.5 rounded-full bg-caramel hover:bg-[#d4955e] text-obsidian sf-display font-bold text-xs text-center transition-colors">
+                        Kirim ke WhatsApp
+                    </a>
+                </div>
+
+                <button type="button" id="back-to-cart-btn" class="w-full py-2 text-xs text-latte hover:text-ivory transition-colors">
+                    ← Kembali ubah pesanan
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Laci -->
+        <div id="cart-footer" class="px-6 py-4 bg-espresso shrink-0 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-latte">Total Harga</span>
+                <span id="cart-total-price" class="tabular-nums sf-display font-bold text-xl text-ivory">Rp 0</span>
+            </div>
+            <button type="button" id="generate-receipt-btn" disabled class="w-full py-3.5 rounded-full bg-caramel disabled:bg-cocoa/50 disabled:text-latte/40 hover:bg-[#d4955e] text-obsidian sf-display font-bold text-sm transition-all active:scale-95">
+                Buat Struk Antrean
+            </button>
+        </div>
+    </aside>
+
+    <!-- 8. NOTIFIKASI TOAST RINGAN -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-cocoa text-ivory text-xs font-medium shadow-2xl opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
+        Ditambahkan ke keranjang
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // --- 1. DATA MENU & PERACIK ---
+            const JUMBO_SURCHARGE = 8000;
+            const MAX_TOPPINGS = 3;
+
+            const MENU_ITEMS = [
+                {
+                    id: 'coklat-kacang-klasik',
+                    name: 'Coklat Kacang Klasik',
+                    category: 'klasik',
+                    desc: 'Meses cokelat leleh, kacang sangrai renyah, wijen, dan susu.',
+                    basePrice: 20000
+                },
+                {
+                    id: 'keju-parut-spesial',
+                    name: 'Keju Parut Spesial',
+                    category: 'klasik',
+                    desc: 'Parutan keju cheddar tebal dengan olesan mentega hangat gurih.',
+                    basePrice: 23000
+                },
+                {
+                    id: 'coklat-keju-lumer',
+                    name: 'Coklat Keju Lumer',
+                    category: 'lumer',
+                    desc: 'Selai cokelat pekat dan parutan keju melimpah sampai pinggir.',
+                    basePrice: 26000
+                },
+                {
+                    id: 'ovomaltine-crunchy',
+                    name: 'Ovomaltine Crunchy',
+                    category: 'lumer',
+                    desc: 'Olesan tebal selai cokelat malt renyah Ovomaltine.',
+                    basePrice: 30000
+                },
+                {
+                    id: 'lotus-biscoff-lumer',
+                    name: 'Lotus Biscoff Lumer',
+                    category: 'lumer',
+                    desc: 'Selai karamel Lotus Biscoff lembut dengan remahan biskuit renyah.',
+                    basePrice: 30000
+                },
+                {
+                    id: 'red-velvet-cream-cheese',
+                    name: 'Red Velvet Cream Cheese',
+                    category: 'lumer',
+                    desc: 'Adonan red velvet lembut dengan olesan cream cheese manis-gurih.',
+                    basePrice: 29000
+                },
+                {
+                    id: 'tipker-coklat-keju',
+                    name: 'Tipker Coklat Keju',
+                    category: 'tipker',
+                    desc: 'Kulit tipis garing renyah berisi cokelat leleh dan keju cheddar.',
+                    basePrice: 20000
+                },
+                {
+                    id: 'tipker-kacang-wijen',
+                    name: 'Tipker Kacang Wijen',
+                    category: 'tipker',
+                    desc: 'Adonan tipis renyah dengan kacang sangrai, wijen, dan susu manis.',
+                    basePrice: 18000
+                }
+            ];
+
+            const DOUGH_OPTIONS = [
+                { id: 'original', name: 'Original', note: 'Lembut bersarang', price: 15000 },
+                { id: 'pandan', name: 'Pandan', note: 'Wangi daun pandan', price: 17000 },
+                { id: 'black-forest', name: 'Black Forest', note: 'Cokelat pekat', price: 19000 },
+                { id: 'tipis-kering', name: 'Tipis Kering', note: 'Garing & renyah', price: 14000 }
+            ];
+
+            const TOPPING_OPTIONS = [
+                { id: 'coklat-lumer', name: 'Coklat Lumer', note: 'Selai cokelat leleh', price: 5000 },
+                { id: 'keju-parut', name: 'Keju Parut', note: 'Cheddar parut melimpah', price: 6000 },
+                { id: 'kacang-sangrai', name: 'Kacang Sangrai', note: 'Kacang tanah renyah', price: 4000 },
+                { id: 'ovomaltine', name: 'Ovomaltine', note: 'Cokelat malt renyah', price: 8000 },
+                { id: 'lotus-biscoff', name: 'Lotus Biscoff', note: 'Karamel biskuit renyah', price: 8000 },
+                { id: 'susu-kental-manis', name: 'Susu Kental Manis', note: 'Siraman susu manis', price: 3000 }
+            ];
+
+            // --- 2. STATE APLIKASI ---
+            const state = {
+                activeFilter: 'all',
+                selectedSize: 'reguler',
+                customSize: 'reguler',
+                selectedDoughId: 'original',
+                selectedToppingIds: ['coklat-lumer'],
+                fulfillment: 'pickup',
+                cart: [],
+                lastReceiptText: ''
+            };
+
+            // Referensi kontrol navigasi eksternal agar sinkron dengan Hero CTA & Tutup Keranjang
+            let dockController = null;
+
+            // --- 3. UTILITAS ---
+            function formatRupiah(amount) {
+                return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+            }
+
+            function formatShortRb(amount) {
+                const rb = Math.round(Number(amount || 0) / 1000);
+                return `+ Rp ${rb}rb`;
+            }
+
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast-banner');
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.remove('opacity-0', '-translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', '-translate-y-2');
+                }, 2200);
+            }
+
+            // --- 4. KATALOG MENU RINGKAS ---
+            function renderMenu() {
+                const container = document.getElementById('menu-list');
+                if (!container) return;
+
+                const filtered = state.activeFilter === 'all'
+                    ? MENU_ITEMS
+                    : MENU_ITEMS.filter(item => item.category === state.activeFilter);
+
+                const extra = state.selectedSize === 'jumbo' ? JUMBO_SURCHARGE : 0;
+
+                container.innerHTML = filtered.map(item => {
+                    const price = item.basePrice + extra;
+                    return `
+                        <article class="rounded-2xl bg-espresso/90 hover:bg-cocoa/60 px-4 py-4 flex items-center justify-between gap-3.5 transition-colors">
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <h3 class="sf-display font-semibold text-sm sm:text-base text-ivory truncate">
+                                    ${item.name}
+                                </h3>
+                                <p class="text-xs text-latte truncate">
+                                    ${item.desc}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                data-add-menu="${item.id}"
+                                class="tabular-nums shrink-0 px-3.5 py-2 rounded-full bg-cocoa hover:bg-caramel hover:text-obsidian text-caramel text-xs font-semibold transition-colors active:scale-95 whitespace-nowrap">
+                                ${formatShortRb(price)}
+                            </button>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            function initMenuControls() {
+                const sizeBtns = document.querySelectorAll('.size-toggle-btn');
+                sizeBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const newSize = btn.dataset.size;
+                        if (!newSize || newSize === state.selectedSize) return;
+                        state.selectedSize = newSize;
+
+                        sizeBtns.forEach(b => {
+                            const active = b.dataset.size === newSize;
+                            b.classList.toggle('bg-caramel', active);
+                            b.classList.toggle('text-obsidian', active);
+                            b.classList.toggle('font-semibold', active);
+                            b.classList.toggle('text-latte', !active);
+                            b.classList.toggle('font-medium', !active);
+                        });
+                        renderMenu();
+                    });
+                });
+
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const newFilter = btn.dataset.filter;
+                        if (!newFilter || newFilter === state.activeFilter) return;
+                        state.activeFilter = newFilter;
+
+                        filterBtns.forEach(b => {
+                            const active = b.dataset.filter === newFilter;
+                            b.classList.toggle('bg-cocoa', active);
+                            b.classList.toggle('text-ivory', active);
+                            b.classList.toggle('font-semibold', active);
+                            b.classList.toggle('bg-espresso', !active);
+                            b.classList.toggle('text-latte', !active);
+                            b.classList.toggle('font-medium', !active);
+                        });
+                        renderMenu();
+                    });
+                });
+
+                const menuList = document.getElementById('menu-list');
+                if (menuList) {
+                    menuList.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-add-menu]');
+                        if (!btn) return;
+                        const itemId = btn.dataset.addMenu;
+                        const item = MENU_ITEMS.find(m => m.id === itemId);
+                        if (!item) return;
+
+                        const sizeLabel = state.selectedSize === 'jumbo' ? 'Jumbo' : 'Reguler';
+                        const unitPrice = item.basePrice + (state.selectedSize === 'jumbo' ? JUMBO_SURCHARGE : 0);
+
+                        addItemToCart({
+                            key: `${item.id}-${state.selectedSize}`,
+                            name: `${item.name} (${sizeLabel})`,
+                            subtitle: item.category === 'tipker' ? 'Tipis Kering' : `Loyang ${sizeLabel}`,
+                            price: unitPrice
+                        });
+                    });
+                }
+
+                // Sinkronisasi tombol "Lihat Menu" di Hero dengan Spring Dock
+                const heroCta = document.getElementById('hero-cta-menu');
+                if (heroCta) {
+                    heroCta.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (dockController) {
+                            dockController.navigateToSection('menu');
+                        }
+                    });
+                }
+            }
+
+            // --- 5. RACIK SENDIRI (UNBOXED & KARTU VERTIKAL RAPI) ---
+            function renderBuilder() {
+                const doughGrid = document.getElementById('builder-dough-grid');
+                const toppingGrid = document.getElementById('builder-topping-grid');
+                const counterLabel = document.getElementById('topping-counter-label');
+                if (!doughGrid || !toppingGrid) return;
+
+                if (counterLabel) {
+                    counterLabel.textContent = `Pilih hingga ${MAX_TOPPINGS} (${state.selectedToppingIds.length}/${MAX_TOPPINGS})`;
+                }
+
+                doughGrid.innerHTML = DOUGH_OPTIONS.map(dough => {
+                    const isSelected = dough.id === state.selectedDoughId;
+                    return `
+                        <button
+                            type="button"
+                            data-dough-id="${dough.id}"
+                            class="text-left p-4 rounded-2xl transition-all flex flex-col justify-between min-h-[112px] ${
+                                isSelected
+                                    ? 'bg-cocoa ring-1 ring-caramel text-ivory'
+                                    : 'bg-espresso hover:bg-cocoa/50 text-ivory/85'
+                            }">
+                            <div>
+                                <p class="sf-display font-semibold text-sm leading-snug">${dough.name}</p>
+                                <p class="text-[11px] text-latte mt-1 leading-snug">${dough.note}</p>
+                            </div>
+                            <p class="tabular-nums text-xs font-semibold ${isSelected ? 'text-caramel' : 'text-ivory'} mt-3 whitespace-nowrap">
+                                ${formatRupiah(dough.price)}
+                            </p>
+                        </button>
+                    `;
+                }).join('');
+
+                toppingGrid.innerHTML = TOPPING_OPTIONS.map(topping => {
+                    const isSelected = state.selectedToppingIds.includes(topping.id);
+                    return `
+                        <button
+                            type="button"
+                            data-topping-id="${topping.id}"
+                            class="text-left p-4 rounded-2xl transition-all flex flex-col justify-between min-h-[108px] ${
+                                isSelected
+                                    ? 'bg-cocoa ring-1 ring-caramel text-ivory'
+                                    : 'bg-espresso hover:bg-cocoa/50 text-ivory/85'
+                            }">
+                            <div>
+                                <p class="sf-display font-semibold text-sm leading-snug">${topping.name}</p>
+                                <p class="text-[11px] text-latte mt-1 leading-snug">${topping.note}</p>
+                            </div>
+                            <p class="tabular-nums text-xs font-semibold ${isSelected ? 'text-caramel' : 'text-latte'} mt-3 whitespace-nowrap">
+                                +${formatRupiah(topping.price)}
+                            </p>
+                        </button>
+                    `;
+                }).join('');
+
+                updateBuilderSummary();
+            }
+
+            function updateBuilderSummary() {
+                const dough = DOUGH_OPTIONS.find(d => d.id === state.selectedDoughId) || DOUGH_OPTIONS[0];
+                const toppings = TOPPING_OPTIONS.filter(t => state.selectedToppingIds.includes(t.id));
+                const sizeExtra = state.customSize === 'jumbo' ? JUMBO_SURCHARGE : 0;
+                const total = dough.price + sizeExtra + toppings.reduce((sum, t) => sum + t.price, 0);
+
+                const doughTextEl = document.getElementById('summary-dough-text');
+                const sizeBadgeEl = document.getElementById('summary-size-badge');
+                const toppingTextEl = document.getElementById('summary-topping-text');
+                const totalPriceEl = document.getElementById('builder-total-price');
+
+                if (doughTextEl) doughTextEl.textContent = dough.name;
+                if (sizeBadgeEl) sizeBadgeEl.textContent = state.customSize === 'jumbo' ? '(Jumbo)' : '(Reguler)';
+                if (toppingTextEl) {
+                    toppingTextEl.textContent = toppings.length > 0
+                        ? toppings.map(t => t.name).join(', ')
+                        : 'Tanpa topping';
+                }
+                if (totalPriceEl) totalPriceEl.textContent = formatRupiah(total);
+            }
+
+            function initBuilderControls() {
+                const customSizeBtns = document.querySelectorAll('.custom-size-btn');
+                customSizeBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const newSize = btn.dataset.customSize;
+                        if (!newSize || newSize === state.customSize) return;
+                        state.customSize = newSize;
+
+                        customSizeBtns.forEach(b => {
+                            const active = b.dataset.customSize === newSize;
+                            b.classList.toggle('bg-caramel', active);
+                            b.classList.toggle('text-obsidian', active);
+                            b.classList.toggle('font-semibold', active);
+                            b.classList.toggle('text-latte', !active);
+                            b.classList.toggle('font-medium', !active);
+                        });
+                        updateBuilderSummary();
+                    });
+                });
+
+                const doughGrid = document.getElementById('builder-dough-grid');
+                const toppingGrid = document.getElementById('builder-topping-grid');
+                const addCustomBtn = document.getElementById('add-custom-btn');
+
+                if (doughGrid) {
+                    doughGrid.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-dough-id]');
+                        if (!btn) return;
+                        state.selectedDoughId = btn.dataset.doughId;
+                        renderBuilder();
+                    });
+                }
+
+                if (toppingGrid) {
+                    toppingGrid.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-topping-id]');
+                        if (!btn) return;
+                        const id = btn.dataset.toppingId;
+                        const idx = state.selectedToppingIds.indexOf(id);
+                        if (idx >= 0) {
+                            state.selectedToppingIds.splice(idx, 1);
+                        } else {
+                            if (state.selectedToppingIds.length >= MAX_TOPPINGS) {
+                                showToast(`Maksimal ${MAX_TOPPINGS} topping per loyang`);
+                                return;
+                            }
+                            state.selectedToppingIds.push(id);
+                        }
+                        renderBuilder();
+                    });
+                }
+
+                if (addCustomBtn) {
+                    addCustomBtn.addEventListener('click', () => {
+                        const dough = DOUGH_OPTIONS.find(d => d.id === state.selectedDoughId) || DOUGH_OPTIONS[0];
+                        const toppings = TOPPING_OPTIONS.filter(t => state.selectedToppingIds.includes(t.id));
+                        const sizeExtra = state.customSize === 'jumbo' ? JUMBO_SURCHARGE : 0;
+                        const sizeLabel = state.customSize === 'jumbo' ? 'Jumbo' : 'Reguler';
+                        const total = dough.price + sizeExtra + toppings.reduce((sum, t) => sum + t.price, 0);
+                        const toppingNames = toppings.length > 0 ? toppings.map(t => t.name).join(', ') : 'Polos';
+                        const sortedToppingKey = [...state.selectedToppingIds].sort().join('_') || 'polos';
+
+                        addItemToCart({
+                            key: `custom-${dough.id}-${state.customSize}-${sortedToppingKey}`,
+                            name: `Racik ${dough.name} (${sizeLabel})`,
+                            subtitle: toppingNames,
+                            price: total
+                        });
+                    });
+                }
+            }
+
+            // --- 6. LACI KERANJANG & STRUK ANTREAN DIGITAL (#TBK-XXXX) ---
+            function addItemToCart(newItem) {
+                const existing = state.cart.find(item => item.key === newItem.key);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    state.cart.push({ ...newItem, qty: 1 });
+                }
+                updateCartUI();
+                showToast(`${newItem.name} masuk keranjang`);
+            }
+
+            function updateCartItemQty(index, delta) {
+                const item = state.cart[index];
+                if (!item) return;
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    state.cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+
+            function removeCartItem(index) {
+                state.cart.splice(index, 1);
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+                const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+                const badge = document.getElementById('dock-cart-badge');
+                const container = document.getElementById('cart-items-container');
+                const optionsWrapper = document.getElementById('cart-options-wrapper');
+                const totalEl = document.getElementById('cart-total-price');
+                const receiptBtn = document.getElementById('generate-receipt-btn');
+
+                if (badge) {
+                    badge.textContent = String(totalQty);
+                    if (totalQty > 0) {
+                        badge.classList.remove('hidden');
+                        badge.classList.add('flex');
+                    } else {
+                        badge.classList.add('hidden');
+                        badge.classList.remove('flex');
+                    }
+                }
+
+                if (totalEl) totalEl.textContent = formatRupiah(totalPrice);
+                if (receiptBtn) receiptBtn.disabled = state.cart.length === 0;
+
+                if (!container) return;
+
+                if (state.cart.length === 0) {
+                    if (optionsWrapper) optionsWrapper.classList.add('hidden');
+                    container.innerHTML = `
+                        <div class="py-12 text-center space-y-1.5">
+                            <p class="sf-display font-semibold text-sm text-ivory">Keranjang masih kosong</p>
+                            <p class="text-xs text-latte">Pilih varian dari menu atau racik adonan favoritmu.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (optionsWrapper) optionsWrapper.classList.remove('hidden');
+
+                container.innerHTML = state.cart.map((item, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-obsidian flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="sf-display font-semibold text-sm text-ivory truncate">${item.name}</p>
+                            <p class="text-[11px] text-latte truncate">${item.subtitle}</p>
+                            <p class="tabular-nums text-xs font-semibold text-caramel mt-1">${formatRupiah(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-qty-minus="${idx}" aria-label="Kurangi jumlah" class="w-7 h-7 rounded-full bg-cocoa hover:bg-roast text-ivory text-xs font-bold flex items-center justify-center">
+                                −
+                            </button>
+                            <span class="tabular-nums text-xs font-semibold text-ivory w-5 text-center">${item.qty}</span>
+                            <button type="button" data-qty-plus="${idx}" aria-label="Tambah jumlah" class="w-7 h-7 rounded-full bg-cocoa hover:bg-roast text-ivory text-xs font-bold flex items-center justify-center">
+                                +
+                            </button>
+                            <button type="button" data-remove-item="${idx}" aria-label="Hapus item" class="w-7 h-7 rounded-full hover:bg-cocoa text-latte hover:text-ivory flex items-center justify-center ml-0.5 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function openCartDrawer() {
+                const backdrop = document.getElementById('cart-backdrop');
+                const drawer = document.getElementById('cart-drawer');
+                if (!backdrop || !drawer) return;
+
+                showCartItemsView();
+
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-y-full', 'sm:translate-x-full', 'opacity-0', 'pointer-events-none');
+                });
+            }
+
+            function closeCartDrawer() {
+                const backdrop = document.getElementById('cart-backdrop');
+                const drawer = document.getElementById('cart-drawer');
+                if (!backdrop || !drawer) return;
+
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-y-full', 'sm:translate-x-full', 'opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+
+                // Kembalikan kapsul dock secara halus ke bagian halaman aktif saat ini
+                if (dockController) {
+                    dockController.syncToCurrentScroll(true);
+                }
+            }
+
+            function showCartItemsView() {
+                const itemsView = document.getElementById('cart-items-view');
+                const receiptView = document.getElementById('receipt-view');
+                const footer = document.getElementById('cart-footer');
+                if (itemsView) itemsView.classList.remove('hidden');
+                if (receiptView) receiptView.classList.add('hidden');
+                if (footer) footer.classList.remove('hidden');
+            }
+
+            function generateQueueReceipt() {
+                if (state.cart.length === 0) return;
+
+                const nameInput = document.getElementById('customer-name-input');
+                const rawName = nameInput ? nameInput.value.trim() : '';
+                if (!rawName) {
+                    if (nameInput) nameInput.focus();
+                    showToast('Isi nama pemesan terlebih dahulu');
+                    return;
+                }
+
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                const queueCode = `#TBK-${randomNum}`;
+                const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const noteInput = document.getElementById('order-note-input');
+                const noteText = noteInput ? noteInput.value.trim() : '';
+                const fulfillmentLabel = state.fulfillment === 'delivery' ? 'Antar Kurir' : 'Ambil di Outlet';
+
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WITA • Outlet Sudiang';
+
+                const codeEl = document.getElementById('receipt-queue-code');
+                const customerNameEl = document.getElementById('receipt-customer-name');
+                const badgeEl = document.getElementById('receipt-fulfillment-badge');
+                const listEl = document.getElementById('receipt-items-list');
+                const noteDisplayEl = document.getElementById('receipt-note-display');
+                const totalEl = document.getElementById('receipt-total-price');
+                const timeEl = document.getElementById('receipt-timestamp');
+                const waBtn = document.getElementById('whatsapp-order-btn');
+
+                if (codeEl) codeEl.textContent = queueCode;
+                if (customerNameEl) customerNameEl.textContent = `Pemesan: ${rawName}`;
+                if (badgeEl) badgeEl.textContent = fulfillmentLabel;
+                if (totalEl) totalEl.textContent = formatRupiah(totalPrice);
+                if (timeEl) timeEl.textContent = timeStr;
+
+                if (listEl) {
+                    listEl.innerHTML = state.cart.map(item => `
+                        <div class="flex items-start justify-between gap-2">
+                            <span>${item.qty}x ${item.name}</span>
+                            <span class="tabular-nums font-medium shrink-0">${formatRupiah(item.price * item.qty)}</span>
+                        </div>
+                    `).join('');
+                }
+
+                if (noteDisplayEl) {
+                    if (noteText) {
+                        noteDisplayEl.textContent = `Catatan: ${noteText}`;
+                        noteDisplayEl.classList.remove('hidden');
+                    } else {
+                        noteDisplayEl.classList.add('hidden');
+                    }
+                }
+
+                const itemLines = state.cart.map(item => `- ${item.qty}x ${item.name} (${formatRupiah(item.price * item.qty)})`).join('\n');
+                const summaryLines = [
+                    `Pesanan Terbulki' Sudiang`,
+                    `Kode Antrean: ${queueCode}`,
+                    `Nama Pemesan: ${rawName}`,
+                    `Metode: ${fulfillmentLabel}`,
+                    ``,
+                    itemLines,
+                    noteText ? `\nCatatan: ${noteText}` : '',
+                    `\nTotal: ${formatRupiah(totalPrice)}`
+                ].filter(Boolean).join('\n');
+
+                state.lastReceiptText = summaryLines;
+
+                if (waBtn) {
+                    waBtn.href = `https://wa.me/6281241908821?text=${encodeURIComponent(summaryLines)}`;
+                }
+
+                const itemsView = document.getElementById('cart-items-view');
+                const receiptView = document.getElementById('receipt-view');
+                const footer = document.getElementById('cart-footer');
+                if (itemsView) itemsView.classList.add('hidden');
+                if (receiptView) receiptView.classList.remove('hidden');
+                if (footer) footer.classList.add('hidden');
+            }
+
+            function copyReceiptSummary() {
+                if (!state.lastReceiptText) return;
+                try {
+                    const tempArea = document.createElement('textarea');
+                    tempArea.value = state.lastReceiptText;
+                    tempArea.setAttribute('readonly', '');
+                    tempArea.style.position = 'fixed';
+                    tempArea.style.opacity = '0';
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempArea);
+                    showToast('Ringkasan pesanan disalin');
+                } catch (_) {
+                    showToast('Gagal menyalin pesanan');
+                }
+            }
+
+            function initCartControls() {
+                const backdrop = document.getElementById('cart-backdrop');
+                const closeBtn = document.getElementById('close-cart-btn');
+                const itemsContainer = document.getElementById('cart-items-container');
+                const generateBtn = document.getElementById('generate-receipt-btn');
+                const copyBtn = document.getElementById('copy-receipt-btn');
+                const backBtn = document.getElementById('back-to-cart-btn');
+                const fulfillmentBtns = document.querySelectorAll('.fulfillment-btn');
+
+                if (backdrop) backdrop.addEventListener('click', closeCartDrawer);
+                if (closeBtn) closeBtn.addEventListener('click', closeCartDrawer);
+                if (generateBtn) generateBtn.addEventListener('click', generateQueueReceipt);
+                if (copyBtn) copyBtn.addEventListener('click', copyReceiptSummary);
+                if (backBtn) backBtn.addEventListener('click', showCartItemsView);
+
+                fulfillmentBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const mode = btn.dataset.fulfillment;
+                        if (!mode) return;
+                        state.fulfillment = mode;
+
+                        fulfillmentBtns.forEach(b => {
+                            const active = b.dataset.fulfillment === mode;
+                            b.classList.toggle('bg-cocoa', active);
+                            b.classList.toggle('text-caramel', active);
+                            b.classList.toggle('font-semibold', active);
+                            b.classList.toggle('bg-obsidian', !active);
+                            b.classList.toggle('text-latte', !active);
+                            b.classList.toggle('font-medium', !active);
+                        });
+                    });
+                });
+
+                if (itemsContainer) {
+                    itemsContainer.addEventListener('click', (e) => {
+                        const minusBtn = e.target.closest('[data-qty-minus]');
+                        if (minusBtn) {
+                            updateCartItemQty(Number(minusBtn.dataset.qtyMinus), -1);
+                            return;
+                        }
+                        const plusBtn = e.target.closest('[data-qty-plus]');
+                        if (plusBtn) {
+                            updateCartItemQty(Number(plusBtn.dataset.qtyPlus), 1);
+                            return;
+                        }
+                        const removeBtn = e.target.closest('[data-remove-item]');
+                        if (removeBtn) {
+                            removeCartItem(Number(removeBtn.dataset.removeItem));
+                        }
+                    });
+                }
+            }
+
+            // --- 7. SPRING-PHYSICS AURALYS LIQUID GLASS BOTTOM DOCK ---
+            // Memperbaiki masalah scroll-spy fighting, jitter mid-drag, dan memberikan fisika pegas harmonik teredam
+            function initAuralysNavbar() {
+                const track = document.getElementById('dock-track');
+                const capsule = document.getElementById('dock-capsule');
+                const items = Array.from(document.querySelectorAll('.dock-item'));
+                if (!track || !capsule || items.length === 0) return;
+
+                // State Interaksi & Kunci Anti-Konflik Scroll-Spy
+                let isScrubbing = false;
+                let hasDragged = false;
+                let activePointerId = null;
+                let pointerDownX = 0;
+                let activeTabIndex = 0;
+
+                // Timestamp lock untuk mencegah window.scroll melawan selama smooth scroll berlangsung
+                let programmaticScrollUntil = 0;
+                let scrollEndDebounce = null;
+
+                // Variabel Fisika Pegas Harmonik Teredam (Damped Harmonic Spring Solver)
+                const spring = {
+                    x: items[0].offsetLeft,
+                    vx: 0,
+                    targetX: items[0].offsetLeft,
+                    w: items[0].offsetWidth,
+                    vw: 0,
+                    targetW: items[0].offsetWidth,
+                    initialized: false
+                };
+
+                let lastFrameTime = performance.now();
+                let rafRunning = false;
+
+                function highlightTabByIndex(index) {
+                    activeTabIndex = index;
+                    items.forEach((item, idx) => {
+                        const isSelected = idx === index;
+                        item.classList.toggle('text-ivory', isSelected);
+                        item.classList.toggle('font-semibold', isSelected);
+                        item.classList.toggle('text-ivory/70', !isSelected);
+                    });
+                }
+
+                function setSpringTargetToTab(index, instant) {
+                    const targetItem = items[index] || items[0];
+                    spring.targetX = targetItem.offsetLeft;
+                    spring.targetW = targetItem.offsetWidth;
+                    highlightTabByIndex(index);
+
+                    if (instant || !spring.initialized) {
+                        spring.x = spring.targetX;
+                        spring.w = spring.targetW;
+                        spring.vx = 0;
+                        spring.vw = 0;
+                        spring.initialized = true;
+                        renderCapsuleFrame(0);
+                    } else {
+                        ensureSpringLoop();
+                    }
+                }
+
+                function renderCapsuleFrame(velocityX) {
+                    // Jelly liquid stretch halus berdasarkan kecepatan gerak kapsul
+                    const speed = Math.min(Math.abs(velocityX), 1800);
+                    const stretchFactor = speed / 1800;
+                    const baseScale = isScrubbing ? 1.035 : 1.0;
+                    const scaleX = baseScale + stretchFactor * 0.14;
+                    const scaleY = baseScale - stretchFactor * 0.05;
+
+                    capsule.style.width = `${spring.w.toFixed(2)}px`;
+                    capsule.style.transform = `translate3d(${spring.x.toFixed(2)}px, 0, 0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+                    capsule.style.opacity = '1';
+                }
+
+                function ensureSpringLoop() {
+                    if (rafRunning) return;
+                    rafRunning = true;
+                    lastFrameTime = performance.now();
+                    requestAnimationFrame(stepSpringPhysics);
+                }
+
+                function stepSpringPhysics(now) {
+                    // Batasi dt maksimal 32ms agar tetap stabil meski terjadi frame drop
+                    const dt = Math.min((now - lastFrameTime) / 1000, 0.032);
+                    lastFrameTime = now;
+
+                    // Konstanta pegas: responsif saat jari menggeser, lembut & licin saat meluncur ke tab tujuan
+                    const stiffness = isScrubbing ? 320 : 210;
+                    const damping = isScrubbing ? 28 : 23;
+
+                    // Akselerasi pegas posisi X: F = -k(x - target) - c*v
+                    const forceX = -stiffness * (spring.x - spring.targetX) - damping * spring.vx;
+                    spring.vx += forceX * dt;
+                    spring.x += spring.vx * dt;
+
+                    // Akselerasi pegas lebar W
+                    const forceW = -stiffness * (spring.w - spring.targetW) - damping * spring.vw;
+                    spring.vw += forceW * dt;
+                    spring.w += spring.vw * dt;
+
+                    renderCapsuleFrame(spring.vx);
+
+                    const isSettled =
+                        !isScrubbing &&
+                        Math.abs(spring.x - spring.targetX) < 0.08 &&
+                        Math.abs(spring.vx) < 0.4 &&
+                        Math.abs(spring.w - spring.targetW) < 0.08 &&
+                        Math.abs(spring.vw) < 0.4;
+
+                    if (isSettled) {
+                        spring.x = spring.targetX;
+                        spring.w = spring.targetW;
+                        spring.vx = 0;
+                        spring.vw = 0;
+                        renderCapsuleFrame(0);
+                        rafRunning = false;
+                        return;
+                    }
+
+                    requestAnimationFrame(stepSpringPhysics);
+                }
+
+                function scrubToClientX(clientX) {
+                    const rect = track.getBoundingClientRect();
+                    const first = items[0];
+                    const last = items[items.length - 1];
+
+                    const pillW = first.offsetWidth;
+                    const minLeft = first.offsetLeft;
+                    const maxLeft = last.offsetLeft + last.offsetWidth - pillW;
+
+                    const pointerOffsetInTrack = clientX - rect.left;
+                    const clampedX = Math.max(minLeft, Math.min(maxLeft, pointerOffsetInTrack - pillW / 2));
+
+                    spring.targetX = clampedX;
+                    spring.targetW = pillW;
+
+                    // Tentukan tab terdekat dari pusat kapsul untuk sorotan live
+                    const capsuleCenter = clampedX + pillW / 2;
+                    let closestIndex = 0;
+                    let minDistance = Infinity;
+
+                    items.forEach((item, idx) => {
+                        const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+                        const dist = Math.abs(capsuleCenter - itemCenter);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestIndex = idx;
+                        }
+                    });
+
+                    if (closestIndex !== activeTabIndex) {
+                        highlightTabByIndex(closestIndex);
+                    }
+
+                    ensureSpringLoop();
+                    return closestIndex;
+                }
+
+                function isProgrammaticScrollActive() {
+                    return performance.now() < programmaticScrollUntil;
+                }
+
+                function lockProgrammaticScroll(durationMs) {
+                    programmaticScrollUntil = performance.now() + durationMs;
+                }
+
+                function executeTabNavigation(index) {
+                    const targetItem = items[index];
+                    if (!targetItem) return;
+
+                    setSpringTargetToTab(index, false);
+
+                    if (targetItem.dataset.action === 'cart') {
+                        openCartDrawer();
+                        return;
+                    }
+
+                    const sectionId = targetItem.dataset.nav;
+                    const sectionEl = document.getElementById(sectionId);
+                    if (!sectionEl) return;
+
+                    // Kunci scroll-spy selama smooth scroll berlangsung agar tidak menarik balik kapsul
+                    const targetTop = Math.max(0, sectionEl.getBoundingClientRect().top + window.scrollY - 12);
+                    const distance = Math.abs(window.scrollY - targetTop);
+                    const estimatedDuration = Math.min(1100, Math.max(550, distance * 0.65));
+
+                    lockProgrammaticScroll(estimatedDuration);
+                    window.scrollTo({
+                        top: targetTop,
+                        behavior: 'smooth'
+                    });
+                }
+
+                // Pointer Events (Menyatukan sentuhan layar HP & mouse tanpa konflik)
+                track.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+                    isScrubbing = true;
+                    hasDragged = false;
+                    activePointerId = e.pointerId;
+                    pointerDownX = e.clientX;
+
+                    try {
+                        track.setPointerCapture(e.pointerId);
+                    } catch (_) {}
+
+                    capsule.classList.add('is-scrubbing');
+                    // Saat jari baru menyentuh, biarkan kapsul mulai mendekati jari tanpa memicu scroll halaman
+                    scrubToClientX(e.clientX);
+                });
+
+                track.addEventListener('pointermove', (e) => {
+                    if (!isScrubbing || e.pointerId !== activePointerId) return;
+
+                    if (Math.abs(e.clientX - pointerDownX) > 6) {
+                        hasDragged = true;
+                    }
+
+                    // HANYA gerakkan kapsul liquid glass secara halus; JANGAN panggil window.scrollTo di tengah drag
+                    scrubToClientX(e.clientX);
+                });
+
+                function finishPointerScrub(e) {
+                    if (!isScrubbing || (e && e.pointerId !== activePointerId)) return;
+
+                    const finalIndex = (e && typeof e.clientX === 'number')
+                        ? scrubToClientX(e.clientX)
+                        : activeTabIndex;
+
+                    isScrubbing = false;
+                    activePointerId = null;
+                    capsule.classList.remove('is-scrubbing');
+
+                    if (e && typeof e.pointerId === 'number') {
+                        try {
+                            track.releasePointerCapture(e.pointerId);
+                        } catch (_) {}
+                    }
+
+                    // Jalankan navigasi & smooth scroll SEKALI saat jari/pointer dilepas
+                    executeTabNavigation(finalIndex);
+                }
+
+                track.addEventListener('pointerup', finishPointerScrub);
+                track.addEventListener('pointercancel', finishPointerScrub);
+
+                // Cegah perilaku default klik tautan <a> agar tidak melompat instan tanpa animasi pegas
+                items.forEach((item, idx) => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        // Jika pointerup sudah menangani aksi, tidak perlu eksekusi ganda
+                        if (isScrubbing) return;
+                        if (e.detail === 0) {
+                            // Aksesibilitas keyboard (Enter/Space)
+                            executeTabNavigation(idx);
+                        }
+                    });
+                });
+
+                // Scroll-Spy Pasif: HANYA aktif saat user menggulir halaman secara manual
+                function syncDockFromManualScroll(forceInstant) {
+                    if (isScrubbing || isProgrammaticScrollActive()) return;
+
+                    // Jangan timpa indikator Keranjang jika laci keranjang sedang terbuka
+                    const drawer = document.getElementById('cart-drawer');
+                    if (drawer && !drawer.classList.contains('pointer-events-none')) return;
+
+                    const sectionIds = ['beranda', 'menu', 'racik'];
+                    let currentIdx = 0;
+                    const triggerOffset = window.scrollY + (window.innerHeight * 0.42);
+
+                    sectionIds.forEach((id, idx) => {
+                        const sectionEl = document.getElementById(id);
+                        if (sectionEl && sectionEl.offsetTop <= triggerOffset) {
+                            currentIdx = idx;
+                        }
+                    });
+
+                    if (currentIdx !== activeTabIndex || forceInstant) {
+                        setSpringTargetToTab(currentIdx, Boolean(forceInstant));
+                    }
+                }
+
+                window.addEventListener('scroll', () => {
+                    if (isScrubbing) return;
+
+                    // Perpanjang kunci sebentar selama momentum smooth scroll masih bergerak
+                    if (isProgrammaticScrollActive()) {
+                        clearTimeout(scrollEndDebounce);
+                        scrollEndDebounce = setTimeout(() => {
+                            programmaticScrollUntil = 0;
+                        }, 140);
+                        return;
+                    }
+
+                    syncDockFromManualScroll(false);
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    setSpringTargetToTab(activeTabIndex, true);
+                });
+
+                // Inisialisasi posisi awal kapsul tanpa lompatan
+                requestAnimationFrame(() => {
+                    syncDockFromManualScroll(true);
+                });
+
+                // Ekspos controller untuk sinkronisasi dengan Hero CTA & Tutup Keranjang
+                dockController = {
+                    navigateToSection(sectionId) {
+                        const idx = items.findIndex(item => item.dataset.nav === sectionId);
+                        if (idx >= 0) {
+                            executeTabNavigation(idx);
+                        }
+                    },
+                    syncToCurrentScroll(animate) {
+                        programmaticScrollUntil = 0;
+                        const sectionIds = ['beranda', 'menu', 'racik'];
+                        let currentIdx = 0;
+                        const triggerOffset = window.scrollY + (window.innerHeight * 0.42);
+                        sectionIds.forEach((id, idx) => {
+                            const sectionEl = document.getElementById(id);
+                            if (sectionEl && sectionEl.offsetTop <= triggerOffset) {
+                                currentIdx = idx;
+                            }
+                        });
+                        setSpringTargetToTab(currentIdx, !animate);
+                    }
+                };
+            }
+
+            // --- 8. INISIALISASI APLIKASI ---
+            document.addEventListener('DOMContentLoaded', () => {
+                initMenuControls();
+                renderMenu();
+                initBuilderControls();
+                renderBuilder();
+                initCartControls();
+                updateCartUI();
+                initAuralysNavbar();
+            });
+        })();
+    </script>
+</body>
+</html>
